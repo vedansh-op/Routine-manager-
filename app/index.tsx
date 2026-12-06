@@ -1,5 +1,5 @@
 import { Link } from "expo-router";
-import { useMemo } from "react";
+import { useEffect, useState } from "react";
 import { ScrollView, StyleSheet, Text, View, Pressable, useWindowDimensions } from "react-native";
 import { useAppStore, todayKey } from "@/store/AppStore";
 import { oneOS } from "@/ui/theme";
@@ -29,7 +29,11 @@ function ModuleRow({ href, title, subtitle, symbol, tag }: { href: "/tasks" | "/
 export default function Home() {
   const { tasks, habits, completions, ready, storageError, routines } = useAppStore();
   const { width } = useWindowDimensions();
-  const now = useMemo(() => new Date(), []);
+  const [now, setNow] = useState(() => new Date());
+  useEffect(() => {
+    const clock = setInterval(() => setNow(new Date()), 60_000);
+    return () => clearInterval(clock);
+  }, []);
   const today = todayKey();
   const completedTasks = tasks.filter(task => task.completed).length;
   const pendingTasks = tasks.length - completedTasks;
