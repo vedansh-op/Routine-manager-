@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { ActivityIndicator, Alert, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import { oneOS } from "@/ui/theme";
 import { useRouter } from "expo-router";
 import { supabase } from "@/lib/supabase";
 
@@ -103,7 +104,7 @@ export default function MfaScreen() {
     <Text style={s.eyebrow}>ACCOUNT SECURITY</Text>
     <Text style={s.title}>{stage === "enroll" ? "Set up two-step verification" : secret ? "Add your authenticator" : "Verify it's you"}</Text>
     <Text style={s.subtitle}>ONE-OS requires an authenticator code before opening your private space.</Text>
-    {loading ? <ActivityIndicator color="#b7adff" /> : <>
+    {loading ? <ActivityIndicator color={oneOS.colors.accent} /> : <>
       {stage === "enroll" ? <>
         <View style={s.card}><Text style={s.body}>Install an authenticator app, then set up a time-based code for ONE-OS. Your private data stays protected until this step is complete.</Text></View>
         <Pressable disabled={busy} onPress={beginEnrollment} style={s.primary}><Text style={s.primaryText}>{busy ? "Please wait…" : "Set up authenticator"}</Text></Pressable>
@@ -122,7 +123,7 @@ export default function MfaScreen() {
             </Text>
           </Pressable>)}
         </View> : null}
-        <TextInput value={code} onChangeText={value => setCode(value.replace(/\D/g, "").slice(0, 6))} placeholder="6-digit code" placeholderTextColor="#777d8c" keyboardType="number-pad" textContentType="oneTimeCode" maxLength={6} style={s.input}/>
+        <TextInput value={code} onChangeText={value => setCode(value.replace(/\D/g, "").slice(0, 6))} placeholder="6-digit code" placeholderTextColor={oneOS.colors.textMuted} keyboardType="number-pad" textContentType="oneTimeCode" maxLength={6} style={s.input}/>
         <Pressable disabled={busy || code.length !== 6} onPress={verify} style={[s.primary, (busy || code.length !== 6) && { opacity: 0.55 }]}><Text style={s.primaryText}>{busy ? "Verifying…" : "Verify and continue"}</Text></Pressable>
         {secret ? <Pressable onPress={() => { setSecret(""); setCode(""); setChallengeId(""); void refresh(); }}><Text style={s.action}>I already have an authenticator</Text></Pressable> : null}
       </>}
@@ -130,4 +131,4 @@ export default function MfaScreen() {
     <Pressable onPress={signOut}><Text style={s.action}>Sign out</Text></Pressable>
   </ScrollView>;
 }
-const s=StyleSheet.create({page:{flexGrow:1,justifyContent:"center",backgroundColor:"#101216",padding:26},brand:{color:"#f4f2ff",fontSize:18,fontWeight:"800",letterSpacing:4},eyebrow:{color:"#9b8cff",fontSize:10,letterSpacing:2,marginTop:12},title:{color:"#f4f2ff",fontSize:30,fontWeight:"700",marginTop:34},subtitle:{color:"#9699a5",fontSize:14,lineHeight:21,marginTop:10,marginBottom:24},card:{backgroundColor:"#1a1d24",borderColor:"#2a2e38",borderWidth:1,borderRadius:16,padding:16,marginBottom:14},label:{color:"#9699a5",fontSize:10,letterSpacing:1},secret:{color:"#c7bfff",fontSize:17,fontWeight:"700",letterSpacing:1,marginVertical:12},body:{color:"#c3c5ce",fontSize:13,lineHeight:21,marginTop:8},input:{backgroundColor:"#1a1d24",borderWidth:1,borderColor:"#49415f",borderRadius:14,padding:16,color:"#f4f2ff",fontSize:18,letterSpacing:5,textAlign:"center",marginBottom:12},primary:{backgroundColor:"#b7adff",padding:17,borderRadius:14,alignItems:"center"},primaryText:{color:"#101216",fontWeight:"800"},action:{color:"#c7bfff",textAlign:"center",marginTop:22,fontSize:13}});
+const s=StyleSheet.create({page:{flexGrow:1,justifyContent:"center",backgroundColor: oneOS.colors.background,padding:26},brand:{color: oneOS.colors.text,fontSize:18,fontWeight:"800",letterSpacing:4},eyebrow:{color: oneOS.colors.accent,fontSize:10,letterSpacing:2,marginTop:12},title:{color: oneOS.colors.text,fontSize:30,fontWeight:"700",marginTop:34},subtitle:{color: oneOS.colors.textSecondary,fontSize:14,lineHeight:21,marginTop:10,marginBottom:24},card:{backgroundColor: oneOS.colors.surface,borderColor: oneOS.colors.border,borderWidth:1,borderRadius:16,padding:16,marginBottom:14},label:{color: oneOS.colors.textSecondary,fontSize:10,letterSpacing:1},secret:{color: oneOS.colors.accent,fontSize:17,fontWeight:"700",letterSpacing:1,marginVertical:12},body:{color: oneOS.colors.textSecondary,fontSize:13,lineHeight:21,marginTop:8},input:{backgroundColor: oneOS.colors.surface,borderWidth:1,borderColor: oneOS.colors.accentSoft,borderRadius:14,padding:16,color: oneOS.colors.text,fontSize:18,letterSpacing:5,textAlign:"center",marginBottom:12},primary:{backgroundColor: oneOS.colors.accent,padding:17,borderRadius:14,alignItems:"center"},primaryText:{color: oneOS.colors.background,fontWeight:"800"},action:{color: oneOS.colors.accent,textAlign:"center",marginTop:22,fontSize:13}});
