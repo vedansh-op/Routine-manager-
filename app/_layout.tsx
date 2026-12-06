@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { AppState, ActivityIndicator, View } from "react-native";
+import { oneOS } from "@/ui/theme";
 import { Stack, useRouter, useSegments } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { AppStoreProvider, todayKey, useAppStore } from "@/store/AppStore";
@@ -232,9 +233,9 @@ function SessionGate() {
   }, [configured, session?.user.id, aal2]);
 
   if (session && !recovery && !inVerifyEmail && (!emailVerified || (!inMfa && (!assuranceReady || !aal2)))) {
-    return <View style={{ flex: 1, backgroundColor: "#101216", alignItems: "center", justifyContent: "center" }}><ActivityIndicator color="#b7adff" /></View>;
+    return <View style={{ flex: 1, backgroundColor: oneOS.colors.background, alignItems: "center", justifyContent: "center" }}><ActivityIndicator color={oneOS.colors.accent} /></View>;
   }
-  return <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: "#101216" } }} />;
+  return <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: oneOS.colors.background } }} />;
 }
 
 export default function RootLayout() {

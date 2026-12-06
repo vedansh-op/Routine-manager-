@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { ActivityIndicator, Alert, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import { oneOS } from "@/ui/theme";
 import { useRouter } from "expo-router";
 import { supabase } from "@/lib/supabase";
 
@@ -115,7 +116,7 @@ export default function SecurityScreen() {
     <Text style={s.eyebrow}>SECURITY SETTINGS</Text>
     <Text style={s.title}>Authenticators</Text>
     <Text style={s.subtitle}>Keep a second authenticator in a separate, secure place. This protects account access if your primary authenticator becomes unavailable. It does not recover your encrypted photo keys.</Text>
-    {loading ? <ActivityIndicator color="#b7adff" /> : <>
+    {loading ? <ActivityIndicator color={oneOS.colors.accent} /> : <>
       <View style={s.card}>
         <Text style={s.label}>VERIFIED TOTP FACTORS</Text>
         {factors.map(factor => {
@@ -132,7 +133,7 @@ export default function SecurityScreen() {
         <Text style={s.label}>BACKUP SETUP KEY — SHOWN ONCE</Text>
         <Text selectable style={s.secret}>{secret}</Text>
         <Text style={s.body}>Add this as a separate account in your authenticator app. Store it somewhere separate from your primary authenticator. Then enter its current six-digit code.</Text>
-        <TextInput value={code} onChangeText={v => setCode(v.replace(/\D/g, "").slice(0, 6))} placeholder="6-digit code" placeholderTextColor="#777d8c" keyboardType="number-pad" maxLength={6} style={s.input}/>
+        <TextInput value={code} onChangeText={v => setCode(v.replace(/\D/g, "").slice(0, 6))} placeholder="6-digit code" placeholderTextColor={oneOS.colors.textMuted} keyboardType="number-pad" maxLength={6} style={s.input}/>
         <Pressable disabled={busy || code.length !== 6} onPress={() => void verifyBackup()} style={s.primary}><Text style={s.primaryText}>{busy ? "Verifying…" : "Verify backup authenticator"}</Text></Pressable>
         <Pressable disabled={busy} onPress={() => { setSecret(""); setPendingFactor(null); setCode(""); void refresh(); }}><Text style={s.cancel}>Cancel setup</Text></Pressable>
       </View> : factors.length === 1 ? <Pressable disabled={busy} onPress={() => void addBackup()} style={s.primary}><Text style={s.primaryText}>{busy ? "Please wait…" : "Add backup authenticator"}</Text></Pressable> : null}
@@ -143,20 +144,20 @@ export default function SecurityScreen() {
 }
 
 const s = StyleSheet.create({
-  page:{flexGrow:1,justifyContent:"center",backgroundColor:"#101216",padding:24},
-  brand:{color:"#f4f2ff",fontSize:18,fontWeight:"800",letterSpacing:4},
-  eyebrow:{color:"#9b8cff",fontSize:10,letterSpacing:2,marginTop:12},
-  title:{color:"#f4f2ff",fontSize:30,fontWeight:"700",marginTop:28},
-  subtitle:{color:"#9699a5",fontSize:14,lineHeight:21,marginTop:10,marginBottom:18},
-  card:{backgroundColor:"#1a1d24",borderColor:"#2a2e38",borderWidth:1,borderRadius:16,padding:16,marginBottom:14},
-  label:{color:"#9699a5",fontSize:10,letterSpacing:1},
-  factor:{borderTopWidth:1,borderTopColor:"#303440",paddingTop:12,marginTop:12},
-  factorName:{color:"#f4f2ff",fontSize:14,fontWeight:"700"},
-  body:{color:"#c3c5ce",fontSize:13,lineHeight:21,marginTop:8},
-  secret:{color:"#c7bfff",fontSize:17,fontWeight:"700",letterSpacing:1,marginVertical:12},
-  input:{backgroundColor:"#101216",borderWidth:1,borderColor:"#49415f",borderRadius:14,padding:16,color:"#f4f2ff",fontSize:18,letterSpacing:5,textAlign:"center",marginTop:12,marginBottom:12},
-  primary:{backgroundColor:"#b7adff",padding:16,borderRadius:14,alignItems:"center",marginBottom:8},
-  primaryText:{color:"#101216",fontWeight:"800"},
-  remove:{color:"#ffb7c5",fontSize:12,fontWeight:"700",marginTop:12},
-  cancel:{color:"#c7bfff",textAlign:"center",marginTop:18,fontSize:13},
+  page:{flexGrow:1,justifyContent:"center",backgroundColor: oneOS.colors.background,padding:24},
+  brand:{color: oneOS.colors.text,fontSize:18,fontWeight:"800",letterSpacing:4},
+  eyebrow:{color: oneOS.colors.accent,fontSize:10,letterSpacing:2,marginTop:12},
+  title:{color: oneOS.colors.text,fontSize:30,fontWeight:"700",marginTop:28},
+  subtitle:{color: oneOS.colors.textSecondary,fontSize:14,lineHeight:21,marginTop:10,marginBottom:18},
+  card:{backgroundColor: oneOS.colors.surface,borderColor: oneOS.colors.border,borderWidth:1,borderRadius:16,padding:16,marginBottom:14},
+  label:{color: oneOS.colors.textSecondary,fontSize:10,letterSpacing:1},
+  factor:{borderTopWidth:1,borderTopColor: oneOS.colors.border,paddingTop:12,marginTop:12},
+  factorName:{color: oneOS.colors.text,fontSize:14,fontWeight:"700"},
+  body:{color: oneOS.colors.textSecondary,fontSize:13,lineHeight:21,marginTop:8},
+  secret:{color: oneOS.colors.accent,fontSize:17,fontWeight:"700",letterSpacing:1,marginVertical:12},
+  input:{backgroundColor: oneOS.colors.background,borderWidth:1,borderColor: oneOS.colors.accentSoft,borderRadius:14,padding:16,color: oneOS.colors.text,fontSize:18,letterSpacing:5,textAlign:"center",marginTop:12,marginBottom:12},
+  primary:{backgroundColor: oneOS.colors.accent,padding:16,borderRadius:14,alignItems:"center",marginBottom:8},
+  primaryText:{color: oneOS.colors.background,fontWeight:"800"},
+  remove:{color: oneOS.colors.danger,fontSize:12,fontWeight:"700",marginTop:12},
+  cancel:{color: oneOS.colors.accent,textAlign:"center",marginTop:18,fontSize:13},
 });

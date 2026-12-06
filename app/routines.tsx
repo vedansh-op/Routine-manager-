@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Alert, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import { oneOS } from "@/ui/theme";
 import { Link } from "expo-router";
 import { DateTimePickerAndroid } from "@react-native-community/datetimepicker";
 import { useAuth } from "@/auth/AuthProvider";
@@ -164,9 +165,9 @@ export default function RoutinesScreen() {
 
     <View style={s.card}>
       <Text style={s.cardTitle}>Create a routine</Text>
-      <TextInput value={title} onChangeText={setTitle} editable={canEdit} placeholder="Routine name" placeholderTextColor="#777d8c" style={s.input} />
+      <TextInput value={title} onChangeText={setTitle} editable={canEdit} placeholder="Routine name" placeholderTextColor={oneOS.colors.textMuted} style={s.input} />
       <Text style={s.label}>STEPS · ONE PER LINE · NAME | MINUTES</Text>
-      <TextInput value={stepsText} onChangeText={setStepsText} editable={canEdit} multiline numberOfLines={6} textAlignVertical="top" placeholder="Prepare | 5&#10;Deep work | 25&#10;Review | 5" placeholderTextColor="#777d8c" style={[s.input,s.stepsInput]} />
+      <TextInput value={stepsText} onChangeText={setStepsText} editable={canEdit} multiline numberOfLines={6} textAlignVertical="top" placeholder="Prepare | 5&#10;Deep work | 25&#10;Review | 5" placeholderTextColor={oneOS.colors.textMuted} style={[s.input,s.stepsInput]} />
       <Pressable disabled={!canEdit} onPress={createRoutine} style={[s.primary,!canEdit && s.disabled]}><Text style={s.primaryText}>Save routine</Text></Pressable>
       <Text style={s.hint}>Each duration is 1–240 minutes. Maximum 12 steps per routine.</Text>
     </View>
@@ -195,18 +196,18 @@ export default function RoutinesScreen() {
 }
 
 const s = StyleSheet.create({
-  page:{flex:1,backgroundColor:"#101216"},body:{padding:22,paddingTop:56,paddingBottom:52},
-  back:{color:"#c7bfff",fontSize:14,marginBottom:28},eyebrow:{color:"#9b8cff",fontSize:10,letterSpacing:2,fontWeight:"700"},
-  heading:{color:"#f4f2ff",fontSize:38,fontWeight:"700",marginTop:12},sub:{color:"#9699a5",fontSize:12,lineHeight:19,marginTop:8},
-  card:{backgroundColor:"#1a1d24",borderColor:"#2a2e38",borderWidth:1,borderRadius:18,padding:16,marginTop:15},
-  cardTitle:{color:"#f4f2ff",fontSize:16,fontWeight:"700",marginBottom:10},routineTitle:{color:"#f4f2ff",fontSize:18,fontWeight:"800"},
-  muted:{color:"#9699a5",fontSize:10,marginTop:5},label:{color:"#9699a5",fontSize:9,letterSpacing:1.2,fontWeight:"800",marginTop:18,marginBottom:7},
-  input:{backgroundColor:"#101216",borderWidth:1,borderColor:"#3b3e4a",borderRadius:12,padding:13,color:"#f4f2ff",marginTop:9,fontSize:13},
-  stepsInput:{minHeight:120},primary:{backgroundColor:"#b7adff",borderRadius:12,padding:14,alignItems:"center",marginTop:15},
-  primaryText:{color:"#171421",fontSize:12,fontWeight:"900"},hint:{color:"#858b98",fontSize:10,lineHeight:16,marginTop:10},
-  empty:{color:"#777d8c",marginTop:24},step:{flexDirection:"row",alignItems:"center",gap:10,borderTopWidth:1,borderTopColor:"#2b303a",paddingVertical:11},
-  stepNumber:{color:"#9a8aff",fontSize:10,fontWeight:"900"},stepTitle:{color:"#eeeafc",fontSize:12,flex:1},stepDuration:{color:"#b7adff",fontSize:10,fontWeight:"800"},
-  scheduled:{color:"#9bd8b1",fontSize:10,marginTop:12},actions:{flexDirection:"row",alignItems:"center",gap:15,marginTop:15},
-  secondary:{backgroundColor:"#302b47",borderRadius:10,paddingHorizontal:14,paddingVertical:11},secondaryText:{color:"#d4ceff",fontSize:11,fontWeight:"800"},
-  remove:{color:"#ff9eae",fontSize:11,fontWeight:"800"},disabled:{opacity:0.5},link:{color:"#c7bfff",fontSize:12,fontWeight:"700",marginTop:20},
+  page:{flex:1,backgroundColor: oneOS.colors.background},body:{padding:22,paddingTop:56,paddingBottom:52},
+  back:{color: oneOS.colors.accent,fontSize:14,marginBottom:28},eyebrow:{color: oneOS.colors.accent,fontSize:10,letterSpacing:2,fontWeight:"700"},
+  heading:{color: oneOS.colors.text,fontSize:38,fontWeight:"700",marginTop:12},sub:{color: oneOS.colors.textSecondary,fontSize:12,lineHeight:19,marginTop:8},
+  card:{backgroundColor: oneOS.colors.surface,borderColor: oneOS.colors.border,borderWidth:1,borderRadius:18,padding:16,marginTop:15},
+  cardTitle:{color: oneOS.colors.text,fontSize:16,fontWeight:"700",marginBottom:10},routineTitle:{color: oneOS.colors.text,fontSize:18,fontWeight:"800"},
+  muted:{color: oneOS.colors.textSecondary,fontSize:10,marginTop:5},label:{color: oneOS.colors.textSecondary,fontSize:9,letterSpacing:1.2,fontWeight:"800",marginTop:18,marginBottom:7},
+  input:{backgroundColor: oneOS.colors.background,borderWidth:1,borderColor: oneOS.colors.border,borderRadius:12,padding:13,color: oneOS.colors.text,marginTop:9,fontSize:13},
+  stepsInput:{minHeight:120},primary:{backgroundColor: oneOS.colors.accent,borderRadius:12,padding:14,alignItems:"center",marginTop:15},
+  primaryText:{color:"#171421",fontSize:12,fontWeight:"900"},hint:{color: oneOS.colors.textSecondary,fontSize:10,lineHeight:16,marginTop:10},
+  empty:{color: oneOS.colors.textMuted,marginTop:24},step:{flexDirection:"row",alignItems:"center",gap:10,borderTopWidth:1,borderTopColor:"#2b303a",paddingVertical:11},
+  stepNumber:{color: oneOS.colors.accent,fontSize:10,fontWeight:"900"},stepTitle:{color: oneOS.colors.text,fontSize:12,flex:1},stepDuration:{color: oneOS.colors.accent,fontSize:10,fontWeight:"800"},
+  scheduled:{color: oneOS.colors.mint,fontSize:10,marginTop:12},actions:{flexDirection:"row",alignItems:"center",gap:15,marginTop:15},
+  secondary:{backgroundColor: oneOS.colors.accentSoft,borderRadius:10,paddingHorizontal:14,paddingVertical:11},secondaryText:{color: oneOS.colors.accent,fontSize:11,fontWeight:"800"},
+  remove:{color: oneOS.colors.danger,fontSize:11,fontWeight:"800"},disabled:{opacity:0.5},link:{color: oneOS.colors.accent,fontSize:12,fontWeight:"700",marginTop:20},
 });

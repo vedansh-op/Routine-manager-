@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { Link } from "expo-router";
+import { oneOS } from "@/ui/theme";
 import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useAppStore, todayKey } from "@/store/AppStore";
 import { useAuth } from "@/auth/AuthProvider";
@@ -99,13 +100,13 @@ export default function Insights() {
   </ScrollView>;
 }
 const s=StyleSheet.create({
-  page:{flex:1,backgroundColor:"#101216"},body:{padding:24,paddingTop:54,paddingBottom:48},back:{color:"#a99cff",marginBottom:28},
-  heading:{color:"#f4f2ff",fontSize:36,fontWeight:"700"},sub:{color:"#9699a5",marginTop:7},
-  card:{backgroundColor:"#1a1d24",borderColor:"#2a2e38",borderWidth:1,borderRadius:18,padding:20,marginTop:20},
-  label:{color:"#9699a5",fontSize:10,letterSpacing:1},value:{color:"#f4f2ff",fontSize:38,fontWeight:"700",marginTop:12},
-  track:{height:7,backgroundColor:"#303440",borderRadius:8,marginTop:15,overflow:"hidden"},fill:{height:7,backgroundColor:"#a99cff",borderRadius:8},
-  note:{color:"#858b98",fontSize:12,lineHeight:19,marginTop:10},reportTitle:{color:"#f4f2ff",fontSize:19,fontWeight:"700",marginTop:12},
-  privacy:{color:"#aaa5bc",fontSize:11,lineHeight:18,marginTop:12},button:{backgroundColor:"#b7adff",padding:15,borderRadius:12,alignItems:"center",marginTop:16},
-  buttonText:{color:"#101216",fontWeight:"800"},buttonSecondary:{backgroundColor:"#29243a",padding:15,borderRadius:12,alignItems:"center",marginTop:10},
-  buttonSecondaryText:{color:"#d8d1ff",fontWeight:"700"},disabled:{opacity:0.5},success:{color:"#a8d9b4",fontSize:11,lineHeight:17,marginTop:12},
+  page:{flex:1,backgroundColor: oneOS.colors.background},body:{padding:24,paddingTop:54,paddingBottom:48},back:{color:"#a99cff",marginBottom:28},
+  heading:{color: oneOS.colors.text,fontSize:36,fontWeight:"700"},sub:{color: oneOS.colors.textSecondary,marginTop:7},
+  card:{backgroundColor: oneOS.colors.surface,borderColor: oneOS.colors.border,borderWidth:1,borderRadius:18,padding:20,marginTop:20},
+  label:{color: oneOS.colors.textSecondary,fontSize:10,letterSpacing:1},value:{color: oneOS.colors.text,fontSize:38,fontWeight:"700",marginTop:12},
+  track:{height:7,backgroundColor: oneOS.colors.border,borderRadius:8,marginTop:15,overflow:"hidden"},fill:{height:7,backgroundColor:"#a99cff",borderRadius:8},
+  note:{color: oneOS.colors.textSecondary,fontSize:12,lineHeight:19,marginTop:10},reportTitle:{color: oneOS.colors.text,fontSize:19,fontWeight:"700",marginTop:12},
+  privacy:{color: oneOS.colors.textSecondary,fontSize:11,lineHeight:18,marginTop:12},button:{backgroundColor: oneOS.colors.accent,padding:15,borderRadius:12,alignItems:"center",marginTop:16},
+  buttonText:{color: oneOS.colors.background,fontWeight:"800"},buttonSecondary:{backgroundColor: oneOS.colors.accentSoft,padding:15,borderRadius:12,alignItems:"center",marginTop:10},
+  buttonSecondaryText:{color: oneOS.colors.accent,fontWeight:"700"},disabled:{opacity:0.5},success:{color: oneOS.colors.mint,fontSize:11,lineHeight:17,marginTop:12},
 });

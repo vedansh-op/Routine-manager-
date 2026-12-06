@@ -3,7 +3,7 @@ name: TypeScript validation
 on:
   workflow_dispatch:
   pull_request:
-    branches: [main, phase-1/one-os-architecture-blueprint]
+    branches: [main, phase-1/one-os-architecture-blueprint, "fix/**"]
     paths:
       - "app/**"
       - "src/**"
@@ -16,6 +16,7 @@ on:
       - main
       - phase-1/one-os-architecture-blueprint
       - "fix/**"
+      - "feature/**"
     paths:
       - "app/**"
       - "src/**"

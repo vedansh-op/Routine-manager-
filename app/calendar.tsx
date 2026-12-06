@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { ActivityIndicator, Alert, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import { oneOS } from "@/ui/theme";
 import { useRouter } from "expo-router";
 import { DateTimePickerAndroid } from "@react-native-community/datetimepicker";
 import { supabase } from "@/lib/supabase";
@@ -266,8 +267,8 @@ export default function ActivityCalendarScreen() {
           <Text style={s.scheduleZone}>Saved as UTC · {zone} ({getTimeZoneOffsetLabel(selectedInstant, zone)})</Text>
           <Text style={s.partnerPreview}>Portugal sees {formatInTimeZone(selectedInstant, DEFAULT_PARTNER_TIME_ZONE, { weekday: "short", day: "numeric", month: "short" })} at {formatInTimeZone(selectedInstant, DEFAULT_PARTNER_TIME_ZONE, { hour: "2-digit", minute: "2-digit", hour12: true })} · {getTimeZoneOffsetLabel(selectedInstant, DEFAULT_PARTNER_TIME_ZONE)}</Text>
         </View>
-        <TextInput value={title} onChangeText={setTitle} placeholder="What happened?" placeholderTextColor="#777d8c" maxLength={120} style={s.input} />
-        <TextInput value={note} onChangeText={setNote} placeholder="A little detail (optional)" placeholderTextColor="#777d8c" multiline style={[s.input, s.noteInput]} />
+        <TextInput value={title} onChangeText={setTitle} placeholder="What happened?" placeholderTextColor={oneOS.colors.textMuted} maxLength={120} style={s.input} />
+        <TextInput value={note} onChangeText={setNote} placeholder="A little detail (optional)" placeholderTextColor={oneOS.colors.textMuted} multiline style={[s.input, s.noteInput]} />
         <Pressable disabled={saving || loading} onPress={() => void addMoment()} style={[s.primary, (saving || loading) && s.disabled]}>
           {saving ? <ActivityIndicator color="#101216" /> : <Text style={s.primaryText}>Add to our calendar</Text>}
         </Pressable>
@@ -278,26 +279,26 @@ export default function ActivityCalendarScreen() {
 }
 
 const s = StyleSheet.create({
-  page:{flex:1,backgroundColor:"#101216"},body:{padding:22,paddingTop:56,paddingBottom:50},back:{color:"#c7bfff",fontSize:14,marginBottom:30},
-  eyebrow:{color:"#9b8cff",fontSize:10,letterSpacing:2,fontWeight:"700"},heading:{color:"#f4f2ff",fontSize:38,fontWeight:"700",marginTop:13},
-  sub:{color:"#9699a5",fontSize:13,lineHeight:21,marginTop:9,marginBottom:22},calendar:{backgroundColor:"#1a1d24",borderColor:"#2a2e38",borderWidth:1,borderRadius:18,padding:15},
-  monthHeader:{flexDirection:"row",alignItems:"center",justifyContent:"space-between",marginBottom:15},month:{color:"#f4f2ff",fontSize:17,fontWeight:"700"},arrow:{color:"#c7bfff",fontSize:30,paddingHorizontal:10},
-  grid:{flexDirection:"row",flexWrap:"wrap"},weekday:{width:"14.2857%",textAlign:"center",color:"#777d8c",fontSize:11,paddingVertical:8},
-  dayCell:{width:"14.2857%",height:43,alignItems:"center",justifyContent:"center",borderRadius:11},dayText:{color:"#d8d9e0",fontSize:13},
-  selectedDay:{backgroundColor:"#b7adff"},selectedDayText:{color:"#101216",fontWeight:"800"},dot:{width:4,height:4,borderRadius:3,backgroundColor:"#b7adff",position:"absolute",bottom:4},selectedDot:{backgroundColor:"#101216"},
-  timezone:{color:"#777d8c",fontSize:10,textAlign:"center",marginTop:12},card:{backgroundColor:"#1a1d24",borderColor:"#2a2e38",borderWidth:1,borderRadius:18,padding:17,marginTop:15},
-  cardTitle:{color:"#f4f2ff",fontSize:17,fontWeight:"700",marginBottom:10},muted:{color:"#9699a5",fontSize:12,lineHeight:19},event:{flexDirection:"row",gap:11,paddingVertical:10,borderTopWidth:1,borderTopColor:"#2a2e38"},
-  eventDot:{width:8,height:8,borderRadius:5,backgroundColor:"#b7adff",marginTop:5},eventTitle:{color:"#f4f2ff",fontSize:14,fontWeight:"700"},eventTime:{color:"#a99eff",fontSize:11,marginTop:4},
-  input:{backgroundColor:"#101216",borderWidth:1,borderColor:"#3b3e4a",borderRadius:12,padding:14,color:"#f4f2ff",marginTop:13,fontSize:14},
+  page:{flex:1,backgroundColor: oneOS.colors.background},body:{padding:22,paddingTop:56,paddingBottom:50},back:{color: oneOS.colors.accent,fontSize:14,marginBottom:30},
+  eyebrow:{color: oneOS.colors.accent,fontSize:10,letterSpacing:2,fontWeight:"700"},heading:{color: oneOS.colors.text,fontSize:38,fontWeight:"700",marginTop:13},
+  sub:{color: oneOS.colors.textSecondary,fontSize:13,lineHeight:21,marginTop:9,marginBottom:22},calendar:{backgroundColor: oneOS.colors.surface,borderColor: oneOS.colors.border,borderWidth:1,borderRadius:18,padding:15},
+  monthHeader:{flexDirection:"row",alignItems:"center",justifyContent:"space-between",marginBottom:15},month:{color: oneOS.colors.text,fontSize:17,fontWeight:"700"},arrow:{color: oneOS.colors.accent,fontSize:30,paddingHorizontal:10},
+  grid:{flexDirection:"row",flexWrap:"wrap"},weekday:{width:"14.2857%",textAlign:"center",color: oneOS.colors.textMuted,fontSize:11,paddingVertical:8},
+  dayCell:{width:"14.2857%",height:43,alignItems:"center",justifyContent:"center",borderRadius:11},dayText:{color: oneOS.colors.text,fontSize:13},
+  selectedDay:{backgroundColor: oneOS.colors.accent},selectedDayText:{color: oneOS.colors.background,fontWeight:"800"},dot:{width:4,height:4,borderRadius:3,backgroundColor: oneOS.colors.accent,position:"absolute",bottom:4},selectedDot:{backgroundColor: oneOS.colors.background},
+  timezone:{color: oneOS.colors.textMuted,fontSize:10,textAlign:"center",marginTop:12},card:{backgroundColor: oneOS.colors.surface,borderColor: oneOS.colors.border,borderWidth:1,borderRadius:18,padding:17,marginTop:15},
+  cardTitle:{color: oneOS.colors.text,fontSize:17,fontWeight:"700",marginBottom:10},muted:{color: oneOS.colors.textSecondary,fontSize:12,lineHeight:19},event:{flexDirection:"row",gap:11,paddingVertical:10,borderTopWidth:1,borderTopColor: oneOS.colors.border},
+  eventDot:{width:8,height:8,borderRadius:5,backgroundColor: oneOS.colors.accent,marginTop:5},eventTitle:{color: oneOS.colors.text,fontSize:14,fontWeight:"700"},eventTime:{color: oneOS.colors.accent,fontSize:11,marginTop:4},
+  input:{backgroundColor: oneOS.colors.background,borderWidth:1,borderColor: oneOS.colors.border,borderRadius:12,padding:14,color: oneOS.colors.text,marginTop:13,fontSize:14},
   noteInput:{minHeight:68,textAlignVertical:"top"},
-  schedulePanel:{backgroundColor:"#101216",borderRadius:13,padding:12,marginTop:13},
+  schedulePanel:{backgroundColor: oneOS.colors.background,borderRadius:13,padding:12,marginTop:13},
   scheduleRow:{flexDirection:"row",gap:9},
-  scheduleButton:{flex:1,backgroundColor:"#222532",borderWidth:1,borderColor:"#39364d",borderRadius:11,padding:12},
-  scheduleLabel:{color:"#9699a5",fontSize:9,letterSpacing:1,fontWeight:"800"},
-  scheduleValue:{color:"#f4f2ff",fontSize:14,fontWeight:"700",marginTop:7},
-  scheduleHint:{color:"#a99eff",fontSize:10,marginTop:5},
-  scheduleZone:{color:"#777d8c",fontSize:10,marginTop:11},
-  partnerPreview:{color:"#c7bfff",fontSize:11,lineHeight:17,marginTop:6},
-  primary:{backgroundColor:"#b7adff",padding:15,borderRadius:12,alignItems:"center",marginTop:14},primaryText:{color:"#101216",fontWeight:"800"},
-  disabled:{opacity:0.5},footer:{color:"#666c79",fontSize:10,lineHeight:17,textAlign:"center",marginTop:20},
+  scheduleButton:{flex:1,backgroundColor: oneOS.colors.surfaceStrong,borderWidth:1,borderColor: oneOS.colors.accentSoft,borderRadius:11,padding:12},
+  scheduleLabel:{color: oneOS.colors.textSecondary,fontSize:9,letterSpacing:1,fontWeight:"800"},
+  scheduleValue:{color: oneOS.colors.text,fontSize:14,fontWeight:"700",marginTop:7},
+  scheduleHint:{color: oneOS.colors.accent,fontSize:10,marginTop:5},
+  scheduleZone:{color: oneOS.colors.textMuted,fontSize:10,marginTop:11},
+  partnerPreview:{color: oneOS.colors.accent,fontSize:11,lineHeight:17,marginTop:6},
+  primary:{backgroundColor: oneOS.colors.accent,padding:15,borderRadius:12,alignItems:"center",marginTop:14},primaryText:{color: oneOS.colors.background,fontWeight:"800"},
+  disabled:{opacity:0.5},footer:{color: oneOS.colors.textMuted,fontSize:10,lineHeight:17,textAlign:"center",marginTop:20},
 });

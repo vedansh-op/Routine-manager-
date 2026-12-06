@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { oneOS } from "@/ui/theme";
 import { useRouter } from "expo-router";
 import {
   DEFAULT_PARTNER_TIME_ZONE,
@@ -55,20 +56,20 @@ export default function OurTimeScreen() {
 }
 
 const styles = StyleSheet.create({
-  page: { flex: 1, backgroundColor: "#101216" },
+  page: { flex: 1, backgroundColor: oneOS.colors.background },
   body: { padding: 24, paddingTop: 58, paddingBottom: 48 },
-  back: { color: "#c7bfff", fontSize: 14, marginBottom: 34 },
-  eyebrow: { color: "#9b8cff", fontSize: 10, letterSpacing: 2, fontWeight: "700" },
-  title: { color: "#f4f2ff", fontSize: 40, fontWeight: "700", marginTop: 14 },
-  subtitle: { color: "#9699a5", fontSize: 14, lineHeight: 22, marginTop: 10, marginBottom: 26 },
-  card: { backgroundColor: "#1a1d24", borderColor: "#2a2e38", borderWidth: 1, borderRadius: 18, padding: 20, marginBottom: 14 },
-  cardLabel: { color: "#9699a5", fontSize: 10, letterSpacing: 1.4, fontWeight: "700" },
-  clock: { color: "#f4f2ff", fontSize: 42, fontWeight: "700", marginTop: 12, fontVariant: ["tabular-nums"] },
-  day: { color: "#ded9ff", fontSize: 15, marginTop: 3 },
-  zone: { color: "#a99eff", fontSize: 12, marginTop: 10 },
-  note: { color: "#777d8c", fontSize: 11, marginTop: 7 },
-  info: { backgroundColor: "#211f2d", borderRadius: 16, padding: 17, marginTop: 8 },
-  infoTitle: { color: "#e5e0ff", fontSize: 15, fontWeight: "700" },
-  infoText: { color: "#a7a4b4", fontSize: 12, lineHeight: 19, marginTop: 8 },
-  footer: { color: "#666c79", fontSize: 11, textAlign: "center", marginTop: 22 },
+  back: { color: oneOS.colors.accent, fontSize: 14, marginBottom: 34 },
+  eyebrow: { color: oneOS.colors.accent, fontSize: 10, letterSpacing: 2, fontWeight: "700" },
+  title: { color: oneOS.colors.text, fontSize: 40, fontWeight: "700", marginTop: 14 },
+  subtitle: { color: oneOS.colors.textSecondary, fontSize: 14, lineHeight: 22, marginTop: 10, marginBottom: 26 },
+  card: { backgroundColor: oneOS.colors.surface, borderColor: oneOS.colors.border, borderWidth: 1, borderRadius: 18, padding: 20, marginBottom: 14 },
+  cardLabel: { color: oneOS.colors.textSecondary, fontSize: 10, letterSpacing: 1.4, fontWeight: "700" },
+  clock: { color: oneOS.colors.text, fontSize: 42, fontWeight: "700", marginTop: 12, fontVariant: ["tabular-nums"] },
+  day: { color: oneOS.colors.accent, fontSize: 15, marginTop: 3 },
+  zone: { color: oneOS.colors.accent, fontSize: 12, marginTop: 10 },
+  note: { color: oneOS.colors.textMuted, fontSize: 11, marginTop: 7 },
+  info: { backgroundColor: oneOS.colors.accentSoft, borderRadius: 16, padding: 17, marginTop: 8 },
+  infoTitle: { color: oneOS.colors.accent, fontSize: 15, fontWeight: "700" },
+  infoText: { color: oneOS.colors.textSecondary, fontSize: 12, lineHeight: 19, marginTop: 8 },
+  footer: { color: oneOS.colors.textMuted, fontSize: 11, textAlign: "center", marginTop: 22 },
 });

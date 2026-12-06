@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { ActivityIndicator, Alert, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { oneOS } from "@/ui/theme";
 import { useRouter } from "expo-router";
 import { supabase } from "@/lib/supabase";
 import { useAuth } from "@/auth/AuthProvider";
@@ -126,24 +127,24 @@ export default function AccountScreen() {
 }
 
 const s=StyleSheet.create({
-  page:{flex:1,backgroundColor:"#101216"},content:{padding:24,paddingTop:64,paddingBottom:48},
-  eyebrow:{color:"#9b8cff",fontSize:10,letterSpacing:2,fontWeight:"700"},
-  title:{color:"#f4f2ff",fontSize:34,fontWeight:"700",marginTop:12},
-  card:{backgroundColor:"#1a1d24",borderColor:"#2a2e38",borderWidth:1,borderRadius:18,padding:18,marginTop:24},
-  label:{color:"#9699a5",fontSize:10,letterSpacing:1},value:{color:"#f4f2ff",fontSize:16,marginTop:8},
-  meta:{color:"#9699a5",fontSize:10,marginTop:24},id:{color:"#c7bfff",fontSize:11,marginTop:6},
+  page:{flex:1,backgroundColor: oneOS.colors.background},content:{padding:24,paddingTop:64,paddingBottom:48},
+  eyebrow:{color: oneOS.colors.accent,fontSize:10,letterSpacing:2,fontWeight:"700"},
+  title:{color: oneOS.colors.text,fontSize:34,fontWeight:"700",marginTop:12},
+  card:{backgroundColor: oneOS.colors.surface,borderColor: oneOS.colors.border,borderWidth:1,borderRadius:18,padding:18,marginTop:24},
+  label:{color: oneOS.colors.textSecondary,fontSize:10,letterSpacing:1},value:{color: oneOS.colors.text,fontSize:16,marginTop:8},
+  meta:{color: oneOS.colors.textSecondary,fontSize:10,marginTop:24},id:{color: oneOS.colors.accent,fontSize:11,marginTop:6},
   sectionRow:{flexDirection:"row",alignItems:"center",justifyContent:"space-between"},
-  sectionTitle:{color:"#f4f2ff",fontSize:17,fontWeight:"700"},refresh:{color:"#c7bfff",fontSize:12,fontWeight:"700"},
-  description:{color:"#9699a5",fontSize:12,lineHeight:19,marginTop:9},
-  device:{borderTopWidth:1,borderTopColor:"#303440",marginTop:15,paddingTop:14},
+  sectionTitle:{color: oneOS.colors.text,fontSize:17,fontWeight:"700"},refresh:{color: oneOS.colors.accent,fontSize:12,fontWeight:"700"},
+  description:{color: oneOS.colors.textSecondary,fontSize:12,lineHeight:19,marginTop:9},
+  device:{borderTopWidth:1,borderTopColor: oneOS.colors.border,marginTop:15,paddingTop:14},
   deviceHeading:{flexDirection:"row",alignItems:"center",justifyContent:"space-between"},
-  deviceName:{color:"#f4f2ff",fontSize:13,fontWeight:"700"},
-  status:{fontSize:9,fontWeight:"800",letterSpacing:1},current:{color:"#b7adff"},active:{color:"#9bd8b1"},revoked:{color:"#ff9eae"},
-  deviceId:{color:"#c7bfff",fontSize:11,marginTop:8},deviceDate:{color:"#858b98",fontSize:10,marginTop:6},
-  revokeButton:{alignSelf:"flex-start",borderWidth:1,borderColor:"#70404b",borderRadius:10,paddingVertical:9,paddingHorizontal:13,marginTop:12},
-  revokeText:{color:"#ffb7c5",fontSize:11,fontWeight:"800"},disabled:{opacity:0.5},
-  securityButton:{backgroundColor:"#28243b",borderWidth:1,borderColor:"#554b7b",borderRadius:14,padding:17,alignItems:"center",marginTop:24},
-  securityButtonText:{color:"#d1c9ff",fontWeight:"700"},
-  button:{backgroundColor:"#3b2730",borderRadius:14,padding:17,alignItems:"center",marginTop:24},
-  buttonText:{color:"#ffb7c5",fontWeight:"700"},back:{color:"#c7bfff",textAlign:"center",marginTop:20},
+  deviceName:{color: oneOS.colors.text,fontSize:13,fontWeight:"700"},
+  status:{fontSize:9,fontWeight:"800",letterSpacing:1},current:{color: oneOS.colors.accent},active:{color: oneOS.colors.mint},revoked:{color: oneOS.colors.danger},
+  deviceId:{color: oneOS.colors.accent,fontSize:11,marginTop:8},deviceDate:{color: oneOS.colors.textSecondary,fontSize:10,marginTop:6},
+  revokeButton:{alignSelf:"flex-start",borderWidth:1,borderColor: oneOS.colors.dangerSoft,borderRadius:10,paddingVertical:9,paddingHorizontal:13,marginTop:12},
+  revokeText:{color: oneOS.colors.danger,fontSize:11,fontWeight:"800"},disabled:{opacity:0.5},
+  securityButton:{backgroundColor: oneOS.colors.accentSoft,borderWidth:1,borderColor: oneOS.colors.borderStrong,borderRadius:14,padding:17,alignItems:"center",marginTop:24},
+  securityButtonText:{color: oneOS.colors.accent,fontWeight:"700"},
+  button:{backgroundColor: oneOS.colors.dangerSoft,borderRadius:14,padding:17,alignItems:"center",marginTop:24},
+  buttonText:{color: oneOS.colors.danger,fontWeight:"700"},back:{color: oneOS.colors.accent,textAlign:"center",marginTop:20},
 });

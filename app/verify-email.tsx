@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { ActivityIndicator, Alert, Pressable, StyleSheet, Text, View } from "react-native";
+import { oneOS } from "@/ui/theme";
 import { useRouter } from "expo-router";
 import { useAuth } from "@/auth/AuthProvider";
 import { supabase } from "@/lib/supabase";
@@ -64,7 +65,7 @@ export default function VerifyEmailScreen() {
         <Text style={s.email}>{email || "No email address found"}</Text>
       </View>
       <Pressable disabled={busy || !email} onPress={resend} style={[s.primary, (busy || !email) && s.disabled]}>
-        {busy ? <ActivityIndicator color="#101216" /> : <Text style={s.primaryText}>Resend verification email</Text>}
+        {busy ? <ActivityIndicator color={oneOS.colors.background} /> : <Text style={s.primaryText}>Resend verification email</Text>}
       </Pressable>
       <Pressable disabled={busy} onPress={checkAgain} style={[s.secondary, busy && s.disabled]}>
         <Text style={s.secondaryText}>I've verified — check again</Text>
@@ -78,20 +79,20 @@ export default function VerifyEmailScreen() {
 }
 
 const s = StyleSheet.create({
-  page:{flex:1,backgroundColor:"#101216",justifyContent:"center"},
+  page:{flex:1,backgroundColor: oneOS.colors.background,justifyContent:"center"},
   content:{padding:26},
-  brand:{color:"#f4f2ff",fontSize:18,fontWeight:"800",letterSpacing:4},
-  eyebrow:{color:"#9b8cff",fontSize:10,letterSpacing:2,marginTop:10},
-  title:{color:"#f4f2ff",fontSize:32,fontWeight:"700",marginTop:42},
-  body:{color:"#9699a5",fontSize:14,lineHeight:22,marginTop:10,marginBottom:24},
-  emailCard:{backgroundColor:"#1a1d24",borderWidth:1,borderColor:"#2a2e38",borderRadius:14,padding:16,marginBottom:14},
-  emailLabel:{color:"#777d8c",fontSize:10,letterSpacing:1.5,marginBottom:8},
-  email:{color:"#f4f2ff",fontSize:15,fontWeight:"600"},
-  primary:{backgroundColor:"#b7adff",padding:17,borderRadius:14,alignItems:"center",marginTop:8},
-  primaryText:{color:"#101216",fontWeight:"800",fontSize:15},
-  secondary:{borderWidth:1,borderColor:"#514a70",padding:16,borderRadius:14,alignItems:"center",marginTop:12},
-  secondaryText:{color:"#c7bfff",fontWeight:"700",fontSize:14},
+  brand:{color: oneOS.colors.text,fontSize:18,fontWeight:"800",letterSpacing:4},
+  eyebrow:{color: oneOS.colors.accent,fontSize:10,letterSpacing:2,marginTop:10},
+  title:{color: oneOS.colors.text,fontSize:32,fontWeight:"700",marginTop:42},
+  body:{color: oneOS.colors.textSecondary,fontSize:14,lineHeight:22,marginTop:10,marginBottom:24},
+  emailCard:{backgroundColor: oneOS.colors.surface,borderWidth:1,borderColor: oneOS.colors.border,borderRadius:14,padding:16,marginBottom:14},
+  emailLabel:{color: oneOS.colors.textMuted,fontSize:10,letterSpacing:1.5,marginBottom:8},
+  email:{color: oneOS.colors.text,fontSize:15,fontWeight:"600"},
+  primary:{backgroundColor: oneOS.colors.accent,padding:17,borderRadius:14,alignItems:"center",marginTop:8},
+  primaryText:{color: oneOS.colors.background,fontWeight:"800",fontSize:15},
+  secondary:{borderWidth:1,borderColor: oneOS.colors.accentSoft,padding:16,borderRadius:14,alignItems:"center",marginTop:12},
+  secondaryText:{color: oneOS.colors.accent,fontWeight:"700",fontSize:14},
   disabled:{opacity:0.55},
-  signOut:{color:"#aeb1bd",textAlign:"center",marginTop:22,fontSize:13},
-  footer:{color:"#666c79",fontSize:11,textAlign:"center",marginTop:48,lineHeight:17}
+  signOut:{color: oneOS.colors.textSecondary,textAlign:"center",marginTop:22,fontSize:13},
+  footer:{color: oneOS.colors.textMuted,fontSize:11,textAlign:"center",marginTop:48,lineHeight:17}
 });
