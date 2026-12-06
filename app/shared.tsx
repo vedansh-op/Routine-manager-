@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { ActivityIndicator, Alert, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import { oneOS } from "@/ui/theme";
 import { useRouter } from "expo-router";
 import { supabase } from "@/lib/supabase";
 import { useAuth } from "@/auth/AuthProvider";
@@ -130,7 +131,7 @@ export default function SharedSpaceScreen() {
       <View style={s.codePanel}>
         <Text style={s.label}>END CONNECTION</Text>
         <Text style={s.copy}>This stops future shared updates. Existing shared calendar history remains read-only. Your account must have recent multi-factor authentication.</Text>
-        <TextInput value={endPhrase} onChangeText={setEndPhrase} placeholder="Type END CONNECTION" placeholderTextColor="#777d8c" autoCapitalize="characters" autoCorrect={false} style={s.input} />
+        <TextInput value={endPhrase} onChangeText={setEndPhrase} placeholder="Type END CONNECTION" placeholderTextColor={oneOS.colors.textMuted} autoCapitalize="characters" autoCorrect={false} style={s.input} />
         <Pressable disabled={busy || connectionEnded || endPhrase !== "END CONNECTION"} onPress={() => void endConnection()} style={[s.secondary, (busy || connectionEnded || endPhrase !== "END CONNECTION") && s.disabled]}>
           <Text style={s.secondaryText}>Confirm End Connection</Text>
         </Pressable>
@@ -156,7 +157,7 @@ export default function SharedSpaceScreen() {
       <View style={s.card}>
         <Text style={s.cardTitle}>Join with a code</Text>
         <Text style={s.copy}>Already received an invitation? Enter the code below using your own ONE-OS account.</Text>
-        <TextInput value={inviteCode} onChangeText={setInviteCode} placeholder="24-character code" placeholderTextColor="#777d8c" autoCapitalize="characters" autoCorrect={false} maxLength={24} style={s.input} />
+        <TextInput value={inviteCode} onChangeText={setInviteCode} placeholder="24-character code" placeholderTextColor={oneOS.colors.textMuted} autoCapitalize="characters" autoCorrect={false} maxLength={24} style={s.input} />
         <Pressable disabled={busy} onPress={joinSpace} style={[s.secondary, busy && s.disabled]}>
           <Text style={s.secondaryText}>Join shared space</Text>
         </Pressable>
@@ -167,16 +168,16 @@ export default function SharedSpaceScreen() {
 }
 
 const s = StyleSheet.create({
-  page:{flex:1,backgroundColor:"#101216"},body:{padding:24,paddingTop:58,paddingBottom:50},back:{color:"#c7bfff",fontSize:14,marginBottom:34},
-  eyebrow:{color:"#9b8cff",fontSize:10,letterSpacing:2,fontWeight:"700"},title:{color:"#f4f2ff",fontSize:38,fontWeight:"700",marginTop:14},
-  subtitle:{color:"#9699a5",fontSize:14,lineHeight:22,marginTop:10,marginBottom:26},
-  card:{backgroundColor:"#1a1d24",borderColor:"#2a2e38",borderWidth:1,borderRadius:18,padding:18,marginBottom:16},
-  cardTitle:{color:"#f4f2ff",fontSize:18,fontWeight:"700"},copy:{color:"#9699a5",fontSize:13,lineHeight:20,marginTop:9},
-  primary:{backgroundColor:"#b7adff",padding:16,borderRadius:13,alignItems:"center",marginTop:18},primaryText:{color:"#101216",fontWeight:"800"},
-  secondary:{backgroundColor:"#29243a",padding:16,borderRadius:13,alignItems:"center",marginTop:12},secondaryText:{color:"#d8d1ff",fontWeight:"800"},
-  input:{backgroundColor:"#101216",borderWidth:1,borderColor:"#3b3e4a",borderRadius:12,padding:15,color:"#f4f2ff",marginTop:16,fontSize:16,letterSpacing:2},
-  disabled:{opacity:0.55},codePanel:{backgroundColor:"#101216",borderRadius:14,padding:16,marginTop:18},
-  label:{color:"#9699a5",fontSize:10,letterSpacing:1,fontWeight:"700"},code:{color:"#c7bfff",fontSize:18,fontWeight:"800",letterSpacing:1,marginTop:10},
-  spaceName:{color:"#f4f2ff",fontSize:22,fontWeight:"700",marginTop:12},meta:{color:"#9699a5",fontSize:10,marginTop:22},id:{color:"#c7bfff",fontSize:11,marginTop:6},
-  foot:{color:"#666c79",fontSize:11,lineHeight:18,textAlign:"center",marginTop:12}
+  page:{flex:1,backgroundColor: oneOS.colors.background},body:{padding:24,paddingTop:58,paddingBottom:50},back:{color: oneOS.colors.accent,fontSize:14,marginBottom:34},
+  eyebrow:{color: oneOS.colors.accent,fontSize:10,letterSpacing:2,fontWeight:"700"},title:{color: oneOS.colors.text,fontSize:38,fontWeight:"700",marginTop:14},
+  subtitle:{color: oneOS.colors.textSecondary,fontSize:14,lineHeight:22,marginTop:10,marginBottom:26},
+  card:{backgroundColor: oneOS.colors.surface,borderColor: oneOS.colors.border,borderWidth:1,borderRadius:18,padding:18,marginBottom:16},
+  cardTitle:{color: oneOS.colors.text,fontSize:18,fontWeight:"700"},copy:{color: oneOS.colors.textSecondary,fontSize:13,lineHeight:20,marginTop:9},
+  primary:{backgroundColor: oneOS.colors.accent,padding:16,borderRadius:13,alignItems:"center",marginTop:18},primaryText:{color: oneOS.colors.background,fontWeight:"800"},
+  secondary:{backgroundColor: oneOS.colors.accentSoft,padding:16,borderRadius:13,alignItems:"center",marginTop:12},secondaryText:{color: oneOS.colors.accent,fontWeight:"800"},
+  input:{backgroundColor: oneOS.colors.background,borderWidth:1,borderColor: oneOS.colors.border,borderRadius:12,padding:15,color: oneOS.colors.text,marginTop:16,fontSize:16,letterSpacing:2},
+  disabled:{opacity:0.55},codePanel:{backgroundColor: oneOS.colors.background,borderRadius:14,padding:16,marginTop:18},
+  label:{color: oneOS.colors.textSecondary,fontSize:10,letterSpacing:1,fontWeight:"700"},code:{color: oneOS.colors.accent,fontSize:18,fontWeight:"800",letterSpacing:1,marginTop:10},
+  spaceName:{color: oneOS.colors.text,fontSize:22,fontWeight:"700",marginTop:12},meta:{color: oneOS.colors.textSecondary,fontSize:10,marginTop:22},id:{color: oneOS.colors.accent,fontSize:11,marginTop:6},
+  foot:{color: oneOS.colors.textMuted,fontSize:11,lineHeight:18,textAlign:"center",marginTop:12}
 });

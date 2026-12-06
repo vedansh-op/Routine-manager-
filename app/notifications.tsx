@@ -10,6 +10,7 @@ import {
   View,
 } from "react-native";
 import { Link } from "expo-router";
+import { oneOS } from "@/ui/theme";
 import { DateTimePickerAndroid } from "@react-native-community/datetimepicker";
 import { useAuth } from "@/auth/AuthProvider";
 import { useAppStore } from "@/store/AppStore";
@@ -397,8 +398,8 @@ export default function NotificationsScreen() {
 
     <View style={s.card}>
       <Text style={s.cardTitle}>Create a reminder</Text>
-      <TextInput value={title} onChangeText={setTitle} maxLength={90} placeholder="What should ONE-OS remind you?" placeholderTextColor="#777d8c" style={s.input} />
-      <TextInput value={body} onChangeText={setBody} maxLength={240} placeholder="Optional details" placeholderTextColor="#777d8c" style={s.input} />
+      <TextInput value={title} onChangeText={setTitle} maxLength={90} placeholder="What should ONE-OS remind you?" placeholderTextColor={oneOS.colors.textMuted} style={s.input} />
+      <TextInput value={body} onChangeText={setBody} maxLength={240} placeholder="Optional details" placeholderTextColor={oneOS.colors.textMuted} style={s.input} />
       <Text style={s.label}>CATEGORY</Text>
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={s.chips}>
         {NOTIFICATION_CATEGORIES.filter(item => item !== "system").map(item => <Pressable key={item} onPress={() => setCategory(item)} style={[s.chip, category === item && s.chipActive]}><Text style={[s.chipText, category === item && s.chipTextActive]}>{getNotificationCategoryLabel(item)}</Text></Pressable>)}
@@ -452,24 +453,24 @@ export default function NotificationsScreen() {
 }
 
 const s = StyleSheet.create({
-  page:{flex:1,backgroundColor:"#101216"},content:{padding:22,paddingTop:56,paddingBottom:52},
-  back:{color:"#c7bfff",fontSize:14,marginBottom:28},eyebrow:{color:"#9b8cff",fontSize:10,letterSpacing:2,fontWeight:"700"},
-  heading:{color:"#f4f2ff",fontSize:38,fontWeight:"700",marginTop:12},muted:{color:"#9699a5",fontSize:12,lineHeight:19,marginTop:8},
-  mutedSmall:{color:"#9699a5",fontSize:10,lineHeight:16},card:{backgroundColor:"#1a1d24",borderColor:"#2a2e38",borderWidth:1,borderRadius:18,padding:16,marginTop:15},
-  rowBetween:{flexDirection:"row",alignItems:"center",justifyContent:"space-between"},cardTitle:{color:"#f4f2ff",fontSize:16,fontWeight:"700",marginBottom:10},
-  button:{backgroundColor:"#b7adff",borderRadius:11,paddingHorizontal:16,paddingVertical:11,minWidth:76,alignItems:"center"},buttonText:{color:"#171421",fontWeight:"800",fontSize:12},
-  hint:{color:"#858b98",fontSize:10,lineHeight:16,marginTop:10},settingRow:{minHeight:48,borderTopWidth:1,borderTopColor:"#2b303a",flexDirection:"row",alignItems:"center",justifyContent:"space-between",gap:12,paddingVertical:8},
-  settingTitle:{color:"#eeeafc",fontSize:12,fontWeight:"600"},state:{fontSize:10,fontWeight:"900",letterSpacing:1},on:{color:"#9bd8b1"},off:{color:"#ff9eae"},
-  timeRow:{flexDirection:"row",gap:9,marginTop:10},timeButton:{flex:1,backgroundColor:"#11141a",borderColor:"#353947",borderWidth:1,borderRadius:11,padding:12,marginTop:8},
-  timeValue:{color:"#f4f2ff",fontWeight:"700",fontSize:14,marginTop:5},label:{color:"#9699a5",fontSize:9,letterSpacing:1.4,fontWeight:"800",marginTop:18,marginBottom:7},
-  input:{backgroundColor:"#101216",borderWidth:1,borderColor:"#3b3e4a",borderRadius:12,padding:14,color:"#f4f2ff",marginTop:10,fontSize:13},
-  chips:{gap:8,paddingVertical:5},chip:{borderWidth:1,borderColor:"#414554",borderRadius:18,paddingHorizontal:12,paddingVertical:9},chipActive:{backgroundColor:"#b7adff",borderColor:"#b7adff"},
-  chipText:{color:"#b7bac5",fontSize:11,fontWeight:"700"},chipTextActive:{color:"#171421"},timeButtonActive:{backgroundColor:"#302b47",borderColor:"#8e83d2"},
-  primary:{backgroundColor:"#b7adff",borderRadius:12,padding:15,alignItems:"center",marginTop:16},primaryText:{color:"#171421",fontSize:13,fontWeight:"900"},
-  disabled:{opacity:0.45},refresh:{color:"#c7bfff",fontSize:11,fontWeight:"700"},reminder:{flexDirection:"row",alignItems:"center",gap:10,paddingVertical:13,borderTopWidth:1,borderTopColor:"#2b303a"},
-  reminderTitle:{color:"#f4f2ff",fontSize:13,fontWeight:"700"},reminderActions:{gap:12,alignItems:"flex-end"},action:{color:"#c7bfff",fontSize:11,fontWeight:"800"},remove:{color:"#ff9eae",fontSize:10,fontWeight:"800"},
-  scheduled:{color:"#9bd8b1",fontSize:9,fontWeight:"800",marginTop:5},completed:{color:"#c7bfff",fontSize:9,fontWeight:"800",marginTop:5},
-  historyRow:{flexDirection:"row",alignItems:"center",gap:10,paddingVertical:11,borderTopWidth:1,borderTopColor:"#2b303a"},historyEvent:{color:"#b7adff",fontSize:8,fontWeight:"900",letterSpacing:0.7},
-  settingsLink:{color:"#c7bfff",fontSize:12,fontWeight:"700",textAlign:"center",marginTop:20},
-  footer:{color:"#686e7b",fontSize:10,lineHeight:16,textAlign:"center",marginTop:24},
+  page:{flex:1,backgroundColor: oneOS.colors.background},content:{padding:22,paddingTop:56,paddingBottom:52},
+  back:{color: oneOS.colors.accent,fontSize:14,marginBottom:28},eyebrow:{color: oneOS.colors.accent,fontSize:10,letterSpacing:2,fontWeight:"700"},
+  heading:{color: oneOS.colors.text,fontSize:38,fontWeight:"700",marginTop:12},muted:{color: oneOS.colors.textSecondary,fontSize:12,lineHeight:19,marginTop:8},
+  mutedSmall:{color: oneOS.colors.textSecondary,fontSize:10,lineHeight:16},card:{backgroundColor: oneOS.colors.surface,borderColor: oneOS.colors.border,borderWidth:1,borderRadius:18,padding:16,marginTop:15},
+  rowBetween:{flexDirection:"row",alignItems:"center",justifyContent:"space-between"},cardTitle:{color: oneOS.colors.text,fontSize:16,fontWeight:"700",marginBottom:10},
+  button:{backgroundColor: oneOS.colors.accent,borderRadius:11,paddingHorizontal:16,paddingVertical:11,minWidth:76,alignItems:"center"},buttonText:{color:"#171421",fontWeight:"800",fontSize:12},
+  hint:{color: oneOS.colors.textSecondary,fontSize:10,lineHeight:16,marginTop:10},settingRow:{minHeight:48,borderTopWidth:1,borderTopColor: oneOS.colors.border,flexDirection:"row",alignItems:"center",justifyContent:"space-between",gap:12,paddingVertical:8},
+  settingTitle:{color: oneOS.colors.text,fontSize:12,fontWeight:"600"},state:{fontSize:10,fontWeight:"900",letterSpacing:1},on:{color: oneOS.colors.mint},off:{color: oneOS.colors.danger},
+  timeRow:{flexDirection:"row",gap:9,marginTop:10},timeButton:{flex:1,backgroundColor: oneOS.colors.surfaceStrong,borderColor: oneOS.colors.borderStrong,borderWidth:1,borderRadius:11,padding:12,marginTop:8},
+  timeValue:{color: oneOS.colors.text,fontWeight:"700",fontSize:14,marginTop:5},label:{color: oneOS.colors.textSecondary,fontSize:9,letterSpacing:1.4,fontWeight:"800",marginTop:18,marginBottom:7},
+  input:{backgroundColor: oneOS.colors.background,borderWidth:1,borderColor: oneOS.colors.border,borderRadius:12,padding:14,color: oneOS.colors.text,marginTop:10,fontSize:13},
+  chips:{gap:8,paddingVertical:5},chip:{borderWidth:1,borderColor: oneOS.colors.borderStrong,borderRadius:18,paddingHorizontal:12,paddingVertical:9},chipActive:{backgroundColor: oneOS.colors.accent,borderColor: oneOS.colors.accent},
+  chipText:{color:"#b7bac5",fontSize:11,fontWeight:"700"},chipTextActive:{color:"#171421"},timeButtonActive:{backgroundColor:"#302b47",borderColor: oneOS.colors.accent},
+  primary:{backgroundColor: oneOS.colors.accent,borderRadius:12,padding:15,alignItems:"center",marginTop:16},primaryText:{color:"#171421",fontSize:13,fontWeight:"900"},
+  disabled:{opacity:0.45},refresh:{color: oneOS.colors.accent,fontSize:11,fontWeight:"700"},reminder:{flexDirection:"row",alignItems:"center",gap:10,paddingVertical:13,borderTopWidth:1,borderTopColor: oneOS.colors.border},
+  reminderTitle:{color: oneOS.colors.text,fontSize:13,fontWeight:"700"},reminderActions:{gap:12,alignItems:"flex-end"},action:{color: oneOS.colors.accent,fontSize:11,fontWeight:"800"},remove:{color: oneOS.colors.danger,fontSize:10,fontWeight:"800"},
+  scheduled:{color: oneOS.colors.mint,fontSize:9,fontWeight:"800",marginTop:5},completed:{color: oneOS.colors.accent,fontSize:9,fontWeight:"800",marginTop:5},
+  historyRow:{flexDirection:"row",alignItems:"center",gap:10,paddingVertical:11,borderTopWidth:1,borderTopColor: oneOS.colors.border},historyEvent:{color: oneOS.colors.accent,fontSize:8,fontWeight:"900",letterSpacing:0.7},
+  settingsLink:{color: oneOS.colors.accent,fontSize:12,fontWeight:"700",textAlign:"center",marginTop:20},
+  footer:{color: oneOS.colors.textMuted,fontSize:10,lineHeight:16,textAlign:"center",marginTop:24},
 });

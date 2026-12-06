@@ -4,6 +4,7 @@ import {
   ScrollView, StyleSheet, Text, View,
 } from "react-native";
 import { useRouter } from "expo-router";
+import { oneOS } from "@/ui/theme";
 import * as ImagePicker from "expo-image-picker";
 import { File } from "expo-file-system";
 import { useAuth } from "@/auth/AuthProvider";
@@ -485,28 +486,28 @@ export default function SnapMemoriesScreen() {
 }
 
 const s = StyleSheet.create({
-  page:{flex:1,backgroundColor:"#101216"},body:{padding:22,paddingTop:56,paddingBottom:50},back:{color:"#c7bfff",fontSize:14,marginBottom:30},
-  eyebrow:{color:"#9b8cff",fontSize:10,letterSpacing:2,fontWeight:"700"},heading:{color:"#f4f2ff",fontSize:38,fontWeight:"700",marginTop:13},
-  sub:{color:"#9699a5",fontSize:13,lineHeight:21,marginTop:9,marginBottom:20},
-  stats:{flexDirection:"row",gap:8,marginBottom:14},stat:{flex:1,backgroundColor:"#1a1d24",borderRadius:14,padding:12,borderWidth:1,borderColor:"#2a2e38"},
-  statValue:{color:"#f4f2ff",fontSize:23,fontWeight:"800"},statLabel:{color:"#858b98",fontSize:8,letterSpacing:0.7,marginTop:5},
-  card:{backgroundColor:"#1a1d24",borderColor:"#2a2e38",borderWidth:1,borderRadius:18,padding:17,marginTop:13},
-  cardTitle:{color:"#f4f2ff",fontSize:17,fontWeight:"700",marginBottom:8},muted:{color:"#9699a5",fontSize:12,lineHeight:19},
-  actionRow:{flexDirection:"row",gap:10,marginTop:8},action:{flex:1},primary:{backgroundColor:"#b7adff",padding:14,borderRadius:12,alignItems:"center",marginTop:13},primaryText:{color:"#101216",fontWeight:"800",fontSize:13},
-  secondary:{backgroundColor:"#29243a",padding:14,borderRadius:12,alignItems:"center",marginTop:13},secondaryText:{color:"#d8d1ff",fontWeight:"800",fontSize:13},
-  disabled:{opacity:0.45},fingerprintPanel:{backgroundColor:"#101216",borderRadius:12,padding:13,marginTop:13},fingerprintLabel:{color:"#9699a5",fontSize:9,letterSpacing:1,fontWeight:"800"},fingerprint:{color:"#c7bfff",fontSize:15,fontWeight:"800",letterSpacing:1.2,marginTop:9,lineHeight:24},securityWarning:{color:"#ffb8b8",fontSize:11,lineHeight:17,marginTop:10},footnote:{color:"#727987",fontSize:10,lineHeight:16,marginTop:12},
-  sectionRow:{flexDirection:"row",alignItems:"center",justifyContent:"space-between"},refresh:{color:"#c7bfff",fontSize:12,fontWeight:"700"},
-  inboxItem:{borderTopWidth:1,borderTopColor:"#2a2e38",paddingTop:13,marginTop:10,flexDirection:"row",alignItems:"center",gap:12},
-  inboxTitle:{color:"#f4f2ff",fontSize:13,fontWeight:"700"},receive:{backgroundColor:"#b7adff",paddingHorizontal:16,paddingVertical:10,borderRadius:10,minWidth:80,alignItems:"center"},receiveText:{color:"#101216",fontWeight:"800",fontSize:12},
-  monthHeader:{flexDirection:"row",alignItems:"center",justifyContent:"space-between",marginTop:10,marginBottom:12},monthTitle:{color:"#f4f2ff",fontSize:15,fontWeight:"700"},monthArrow:{color:"#c7bfff",fontSize:27,paddingHorizontal:12},
-  calendarGrid:{flexDirection:"row",flexWrap:"wrap"},weekday:{width:"14.2857%",textAlign:"center",color:"#777d8c",fontSize:10,paddingVertical:7},
-  calendarDay:{width:"14.2857%",height:39,alignItems:"center",justifyContent:"center",borderRadius:10},calendarDaySelected:{backgroundColor:"#b7adff"},
-  calendarDayText:{color:"#d8d9e0",fontSize:12},calendarDayTextSelected:{color:"#101216",fontWeight:"800"},
-  memoryDot:{width:4,height:4,borderRadius:3,backgroundColor:"#b7adff",position:"absolute",bottom:4},memoryDotSelected:{backgroundColor:"#101216"},
-  selectedDate:{color:"#c7bfff",fontSize:12,fontWeight:"700",marginTop:12,marginBottom:5},
-  memoryList:{marginTop:6},memory:{flexDirection:"row",alignItems:"center",gap:11,borderTopWidth:1,borderTopColor:"#2a2e38",paddingVertical:12},
-  memoryIcon:{width:36,height:36,borderRadius:11,backgroundColor:"#29243a",alignItems:"center",justifyContent:"center"},memoryIconText:{color:"#c7bfff",fontSize:18},
-  openArrow:{color:"#c7bfff",fontSize:11,fontWeight:"700"},noteCard:{backgroundColor:"#181a23",borderRadius:16,padding:16,marginTop:13,borderWidth:1,borderColor:"#3b3658"},
-  noteTitle:{color:"#c7bfff",fontSize:13,fontWeight:"800",marginBottom:7},footer:{color:"#666c79",fontSize:10,textAlign:"center",marginTop:24},
-  modal:{flex:1,backgroundColor:"#08090df2",justifyContent:"center",alignItems:"center",padding:18},modalClose:{position:"absolute",top:55,right:22,zIndex:2,padding:12},modalCloseText:{color:"#f4f2ff",fontWeight:"700"},preview:{width:"100%",height:"78%"},
+  page:{flex:1,backgroundColor: oneOS.colors.background},body:{padding:22,paddingTop:56,paddingBottom:50},back:{color: oneOS.colors.accent,fontSize:14,marginBottom:30},
+  eyebrow:{color: oneOS.colors.accent,fontSize:10,letterSpacing:2,fontWeight:"700"},heading:{color: oneOS.colors.text,fontSize:38,fontWeight:"700",marginTop:13},
+  sub:{color: oneOS.colors.textSecondary,fontSize:13,lineHeight:21,marginTop:9,marginBottom:20},
+  stats:{flexDirection:"row",gap:8,marginBottom:14},stat:{flex:1,backgroundColor: oneOS.colors.surface,borderRadius:14,padding:12,borderWidth:1,borderColor: oneOS.colors.border},
+  statValue:{color: oneOS.colors.text,fontSize:23,fontWeight:"800"},statLabel:{color: oneOS.colors.textSecondary,fontSize:8,letterSpacing:0.7,marginTop:5},
+  card:{backgroundColor: oneOS.colors.surface,borderColor: oneOS.colors.border,borderWidth:1,borderRadius:18,padding:17,marginTop:13},
+  cardTitle:{color: oneOS.colors.text,fontSize:17,fontWeight:"700",marginBottom:8},muted:{color: oneOS.colors.textSecondary,fontSize:12,lineHeight:19},
+  actionRow:{flexDirection:"row",gap:10,marginTop:8},action:{flex:1},primary:{backgroundColor: oneOS.colors.accent,padding:14,borderRadius:12,alignItems:"center",marginTop:13},primaryText:{color: oneOS.colors.background,fontWeight:"800",fontSize:13},
+  secondary:{backgroundColor: oneOS.colors.accentSoft,padding:14,borderRadius:12,alignItems:"center",marginTop:13},secondaryText:{color: oneOS.colors.accent,fontWeight:"800",fontSize:13},
+  disabled:{opacity:0.45},fingerprintPanel:{backgroundColor: oneOS.colors.background,borderRadius:12,padding:13,marginTop:13},fingerprintLabel:{color: oneOS.colors.textSecondary,fontSize:9,letterSpacing:1,fontWeight:"800"},fingerprint:{color: oneOS.colors.accent,fontSize:15,fontWeight:"800",letterSpacing:1.2,marginTop:9,lineHeight:24},securityWarning:{color: oneOS.colors.danger,fontSize:11,lineHeight:17,marginTop:10},footnote:{color: oneOS.colors.textMuted,fontSize:10,lineHeight:16,marginTop:12},
+  sectionRow:{flexDirection:"row",alignItems:"center",justifyContent:"space-between"},refresh:{color: oneOS.colors.accent,fontSize:12,fontWeight:"700"},
+  inboxItem:{borderTopWidth:1,borderTopColor: oneOS.colors.border,paddingTop:13,marginTop:10,flexDirection:"row",alignItems:"center",gap:12},
+  inboxTitle:{color: oneOS.colors.text,fontSize:13,fontWeight:"700"},receive:{backgroundColor: oneOS.colors.accent,paddingHorizontal:16,paddingVertical:10,borderRadius:10,minWidth:80,alignItems:"center"},receiveText:{color: oneOS.colors.background,fontWeight:"800",fontSize:12},
+  monthHeader:{flexDirection:"row",alignItems:"center",justifyContent:"space-between",marginTop:10,marginBottom:12},monthTitle:{color: oneOS.colors.text,fontSize:15,fontWeight:"700"},monthArrow:{color: oneOS.colors.accent,fontSize:27,paddingHorizontal:12},
+  calendarGrid:{flexDirection:"row",flexWrap:"wrap"},weekday:{width:"14.2857%",textAlign:"center",color: oneOS.colors.textMuted,fontSize:10,paddingVertical:7},
+  calendarDay:{width:"14.2857%",height:39,alignItems:"center",justifyContent:"center",borderRadius:10},calendarDaySelected:{backgroundColor: oneOS.colors.accent},
+  calendarDayText:{color: oneOS.colors.text,fontSize:12},calendarDayTextSelected:{color: oneOS.colors.background,fontWeight:"800"},
+  memoryDot:{width:4,height:4,borderRadius:3,backgroundColor: oneOS.colors.accent,position:"absolute",bottom:4},memoryDotSelected:{backgroundColor: oneOS.colors.background},
+  selectedDate:{color: oneOS.colors.accent,fontSize:12,fontWeight:"700",marginTop:12,marginBottom:5},
+  memoryList:{marginTop:6},memory:{flexDirection:"row",alignItems:"center",gap:11,borderTopWidth:1,borderTopColor: oneOS.colors.border,paddingVertical:12},
+  memoryIcon:{width:36,height:36,borderRadius:11,backgroundColor: oneOS.colors.accentSoft,alignItems:"center",justifyContent:"center"},memoryIconText:{color: oneOS.colors.accent,fontSize:18},
+  openArrow:{color: oneOS.colors.accent,fontSize:11,fontWeight:"700"},noteCard:{backgroundColor: oneOS.colors.surfaceStrong,borderRadius:16,padding:16,marginTop:13,borderWidth:1,borderColor: oneOS.colors.borderStrong},
+  noteTitle:{color: oneOS.colors.accent,fontSize:13,fontWeight:"800",marginBottom:7},footer:{color: oneOS.colors.textMuted,fontSize:10,textAlign:"center",marginTop:24},
+  modal:{flex:1,backgroundColor:"#08090df2",justifyContent:"center",alignItems:"center",padding:18},modalClose:{position:"absolute",top:55,right:22,zIndex:2,padding:12},modalCloseText:{color: oneOS.colors.text,fontWeight:"700"},preview:{width:"100%",height:"78%"},
 });
