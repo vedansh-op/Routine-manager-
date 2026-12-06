@@ -143,8 +143,8 @@ function setServerResult(result) {
 }
 
 test("legacy device-key inspection reports both aliases absent without contacting Supabase", async () => {
-  secureRead = async () => null;
   secureReadCount = 0;
+  secureRead = async () => { secureReadCount += 1; return null; };
   supabaseCalls = 0;
   supabaseMock.supabase = {
     from() { supabaseCalls += 1; throw new Error("must not query Supabase"); },
