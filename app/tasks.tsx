@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Alert, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import { oneOS } from "@/ui/theme";
 import { Link } from "expo-router";
 import { DateTimePickerAndroid } from "@react-native-community/datetimepicker";
 import { useAuth } from "@/auth/AuthProvider";
@@ -135,7 +136,7 @@ export default function Tasks() {
     <Text style={s.heading}>Tasks</Text>
     <Text style={s.sub}>Turn intention into action. Choose one or more alerts before a task is due.</Text>
     <View style={s.form}>
-      <TextInput value={title} onChangeText={setTitle} editable={canEdit} onSubmitEditing={() => { addTask(title); setTitle(""); }} placeholder="Add a task…" placeholderTextColor="#777d8c" style={s.input} />
+      <TextInput value={title} onChangeText={setTitle} editable={canEdit} onSubmitEditing={() => { addTask(title); setTitle(""); }} placeholder="Add a task…" placeholderTextColor={oneOS.colors.textMuted} style={s.input} />
       <Pressable disabled={!canEdit} style={[s.add, !canEdit && s.disabled]} onPress={() => { addTask(title); setTitle(""); }}>
         <Text style={s.addText}>Add</Text>
       </Pressable>
@@ -177,19 +178,19 @@ export default function Tasks() {
 }
 
 const s = StyleSheet.create({
-  page:{flex:1,backgroundColor:"#101216"},body:{padding:24,paddingTop:54,paddingBottom:48},
-  back:{color:"#a99cff",marginBottom:28},heading:{color:"#f4f2ff",fontSize:36,fontWeight:"700"},
-  sub:{color:"#9699a5",marginTop:7,lineHeight:19},form:{flexDirection:"row",gap:8,marginTop:26},
-  input:{flex:1,backgroundColor:"#1a1d24",borderRadius:12,padding:15,color:"#fff"},
-  add:{backgroundColor:"#a99cff",borderRadius:12,paddingHorizontal:20,justifyContent:"center"},
-  addText:{color:"#171421",fontWeight:"700"},empty:{color:"#777d8c",marginTop:28},
-  label:{color:"#9699a5",fontSize:9,letterSpacing:1.2,fontWeight:"800",marginTop:22,marginBottom:9},
-  chips:{flexDirection:"row",flexWrap:"wrap",gap:7},chip:{borderWidth:1,borderColor:"#414554",borderRadius:18,paddingHorizontal:11,paddingVertical:8},
-  chipActive:{backgroundColor:"#b7adff",borderColor:"#b7adff"},chipText:{color:"#b7bac5",fontSize:10,fontWeight:"700"},chipTextActive:{color:"#171421"},
-  hint:{color:"#858b98",fontSize:10,lineHeight:16,marginTop:9},item:{flexDirection:"row",gap:10,alignItems:"center",backgroundColor:"#1a1d24",padding:14,borderRadius:13,marginTop:10},
-  taskToggle:{flex:1,flexDirection:"row",gap:12,alignItems:"center"},check:{color:"#a99cff",fontSize:18},
-  task:{color:"#eee",fontSize:14,flex:1},done:{textDecorationLine:"line-through",color:"#777d8c"},
-  due:{color:"#9f98d8",fontSize:9,marginTop:5},remind:{backgroundColor:"#302b47",borderRadius:9,paddingHorizontal:10,paddingVertical:9},
-  remindText:{color:"#d4ceff",fontSize:10,fontWeight:"800"},rowActions:{gap:7,alignItems:"flex-end"},delete:{borderWidth:1,borderColor:"#62404a",borderRadius:9,paddingHorizontal:10,paddingVertical:8},deleteText:{color:"#ff9eae",fontSize:9,fontWeight:"800"},disabled:{opacity:0.45},
-  settingsLink:{color:"#c7bfff",marginTop:22,fontSize:12,fontWeight:"700"},
+  page:{flex:1,backgroundColor: oneOS.colors.background},body:{padding:24,paddingTop:54,paddingBottom:48},
+  back:{color: oneOS.colors.accent,marginBottom:28},heading:{color: oneOS.colors.text,fontSize:36,fontWeight:"700"},
+  sub:{color: oneOS.colors.textSecondary,marginTop:7,lineHeight:19},form:{flexDirection:"row",gap:8,marginTop:26},
+  input:{flex:1,backgroundColor: oneOS.colors.surface,borderRadius:12,padding:15,color: oneOS.colors.text},
+  add:{backgroundColor: oneOS.colors.accent,borderRadius:12,paddingHorizontal:20,justifyContent:"center"},
+  addText:{color:"#171421",fontWeight:"700"},empty:{color: oneOS.colors.textMuted,marginTop:28},
+  label:{color: oneOS.colors.textSecondary,fontSize:9,letterSpacing:1.2,fontWeight:"800",marginTop:22,marginBottom:9},
+  chips:{flexDirection:"row",flexWrap:"wrap",gap:7},chip:{borderWidth:1,borderColor: oneOS.colors.borderStrong,borderRadius:18,paddingHorizontal:11,paddingVertical:8},
+  chipActive:{backgroundColor: oneOS.colors.accent,borderColor: oneOS.colors.accent},chipText:{color:"#b7bac5",fontSize:10,fontWeight:"700"},chipTextActive:{color:"#171421"},
+  hint:{color: oneOS.colors.textSecondary,fontSize:10,lineHeight:16,marginTop:9},item:{flexDirection:"row",gap:10,alignItems:"center",backgroundColor: oneOS.colors.surface,padding:14,borderRadius:13,marginTop:10},
+  taskToggle:{flex:1,flexDirection:"row",gap:12,alignItems:"center"},check:{color: oneOS.colors.accent,fontSize:18},
+  task:{color: oneOS.colors.text,fontSize:14,flex:1},done:{textDecorationLine:"line-through",color: oneOS.colors.textMuted},
+  due:{color:"#9f98d8",fontSize:9,marginTop:5},remind:{backgroundColor: oneOS.colors.accentSoft,borderRadius:9,paddingHorizontal:10,paddingVertical:9},
+  remindText:{color: oneOS.colors.accent,fontSize:10,fontWeight:"800"},rowActions:{gap:7,alignItems:"flex-end"},delete:{borderWidth:1,borderColor:"#62404a",borderRadius:9,paddingHorizontal:10,paddingVertical:8},deleteText:{color: oneOS.colors.danger,fontSize:9,fontWeight:"800"},disabled:{opacity:0.45},
+  settingsLink:{color: oneOS.colors.accent,marginTop:22,fontSize:12,fontWeight:"700"},
 });

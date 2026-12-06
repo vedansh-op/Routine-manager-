@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { ActivityIndicator, Alert, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { oneOS } from "@/ui/theme";
 import { Link } from "expo-router";
 import { useAuth } from "@/auth/AuthProvider";
 import { useAppStore } from "@/store/AppStore";
@@ -138,15 +139,15 @@ export default function FocusScreen() {
 }
 
 const s = StyleSheet.create({
-  page:{flex:1,backgroundColor:"#101216"},body:{padding:24,paddingTop:54,paddingBottom:48},
-  back:{color:"#a99cff",marginBottom:28},eyebrow:{color:"#9b8cff",fontSize:10,letterSpacing:2,fontWeight:"700"},
-  heading:{color:"#f4f2ff",fontSize:40,fontWeight:"700",marginTop:12},muted:{color:"#9699a5",fontSize:12,lineHeight:19,marginTop:9},
-  timer:{backgroundColor:"#1a1d24",borderColor:"#3d375a",borderWidth:1,borderRadius:22,padding:24,alignItems:"center",marginTop:34},
-  timerLabel:{color:"#aaa0e6",fontSize:9,fontWeight:"900",letterSpacing:1.8},timerValue:{color:"#f4f2ff",fontSize:23,fontWeight:"800",textAlign:"center",marginTop:18},
-  ends:{color:"#9699a5",fontSize:11,marginTop:10},presets:{flexDirection:"row",gap:10,marginTop:18},
-  preset:{flex:1,backgroundColor:"#302b47",borderColor:"#6f659b",borderWidth:1,borderRadius:15,alignItems:"center",paddingVertical:19},
-  presetNumber:{color:"#f4f2ff",fontSize:24,fontWeight:"900"},presetLabel:{color:"#c7bfff",fontSize:8,fontWeight:"800",letterSpacing:1,marginTop:5},
-  stop:{backgroundColor:"#8d4054",borderRadius:13,padding:16,alignItems:"center",marginTop:18},stopText:{color:"#fff",fontWeight:"800"},
-  disabled:{opacity:0.5},permission:{color:"#858b98",fontSize:10,textAlign:"center",marginTop:22},settings:{color:"#c7bfff",fontSize:12,fontWeight:"700",textAlign:"center",marginTop:19},
-  footer:{color:"#686e7b",fontSize:10,lineHeight:16,textAlign:"center",marginTop:24},
+  page:{flex:1,backgroundColor: oneOS.colors.background},body:{padding:24,paddingTop:54,paddingBottom:48},
+  back:{color: oneOS.colors.accent,marginBottom:28},eyebrow:{color: oneOS.colors.accent,fontSize:10,letterSpacing:2,fontWeight:"700"},
+  heading:{color: oneOS.colors.text,fontSize:40,fontWeight:"700",marginTop:12},muted:{color: oneOS.colors.textSecondary,fontSize:12,lineHeight:19,marginTop:9},
+  timer:{backgroundColor: oneOS.colors.surface,borderColor: oneOS.colors.borderStrong,borderWidth:1,borderRadius:22,padding:24,alignItems:"center",marginTop:34},
+  timerLabel:{color: oneOS.colors.accent,fontSize:9,fontWeight:"900",letterSpacing:1.8},timerValue:{color: oneOS.colors.text,fontSize:23,fontWeight:"800",textAlign:"center",marginTop:18},
+  ends:{color: oneOS.colors.textSecondary,fontSize:11,marginTop:10},presets:{flexDirection:"row",gap:10,marginTop:18},
+  preset:{flex:1,backgroundColor: oneOS.colors.accentSoft,borderColor: oneOS.colors.borderStrong,borderWidth:1,borderRadius:15,alignItems:"center",paddingVertical:19},
+  presetNumber:{color: oneOS.colors.text,fontSize:24,fontWeight:"900"},presetLabel:{color: oneOS.colors.accent,fontSize:8,fontWeight:"800",letterSpacing:1,marginTop:5},
+  stop:{backgroundColor:"#8d4054",borderRadius:13,padding:16,alignItems:"center",marginTop:18},stopText:{color: oneOS.colors.text,fontWeight:"800"},
+  disabled:{opacity:0.5},permission:{color: oneOS.colors.textSecondary,fontSize:10,textAlign:"center",marginTop:22},settings:{color: oneOS.colors.accent,fontSize:12,fontWeight:"700",textAlign:"center",marginTop:19},
+  footer:{color: oneOS.colors.textMuted,fontSize:10,lineHeight:16,textAlign:"center",marginTop:24},
 });
